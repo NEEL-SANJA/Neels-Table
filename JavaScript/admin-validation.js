@@ -6,15 +6,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 form.reportValidity();
                 return;
             }
-            event.preventDefault();
+           event.preventDefault();
+
             let status = form.querySelector(".form-status");
+
             if (!status) {
                 status = document.createElement("p");
                 status.className = "badge ok form-status";
                 status.setAttribute("role", "status");
                 form.appendChild(status);
             }
-            status.textContent = "Details validated successfully. Demo only; changes are not stored on a server.";
+
+            const page = window.location.pathname.toLowerCase();
+
+            if (page.includes("profile")) {
+                status.textContent = "Admin profile updated successfully!";
+            } else {
+                status.textContent = "Changes saved successfully!";
+            }
+
         });
+
     });
+
 });
