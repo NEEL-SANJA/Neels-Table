@@ -36,15 +36,45 @@ document.addEventListener("DOMContentLoaded", function () {
                 passwordFields[1].addEventListener("input", function () { passwordFields[1].setCustomValidity(""); }, { once: true });
                 return;
             }
-            event.preventDefault();
-            const success = form.querySelector("#sent") || document.createElement("p");
-            if (!success.id) {
-                success.className = "notice success";
-                success.setAttribute("role", "status");
-                form.appendChild(success);
+           event.preventDefault();
+
+            const page = window.location.pathname.toLowerCase();
+
+            let successMessage = "Your details have been submitted successfully!";
+
+            if (page.includes("login")) {
+                successMessage = "Login successful!";
             }
-            success.textContent = "Form details are valid. This is a front-end demo; no information has been sent to a server.";
-            success.hidden = false;
+            else if (page.includes("signup")) {
+                successMessage = "Your account has been created successfully!";
+            }
+            else if (page.includes("booking")) {
+                successMessage = "Your table has been booked successfully!";
+            }
+            else if (page.includes("checkout")) {
+                successMessage = "Your order has been placed successfully!";
+            }
+            else if (page.includes("contact")) {
+                successMessage = "Your message has been sent successfully!";
+            }
+            else if (page.includes("profile")) {
+                successMessage = "Your profile has been updated successfully!";
+            }
+
+            let status = form.querySelector("#sent");
+
+            if (!status) {
+                status = document.createElement("p");
+                status.className = "notice success";
+                status.setAttribute("role", "status");
+                form.appendChild(status);
+            }
+
+            status.textContent = successMessage;
+            status.hidden = false;
+
         });
+
     });
+
 });
